@@ -50,6 +50,10 @@ start_1 = time.time()
 lon1 = [ -77.55, -68.43, -68.95, -82.39]
 lat1 = [40.78, 36.20, 29.04, 32.07]
 
+# Define shapefile path if using instead of lon/lat coordinates
+shapefile_path = None
+#shapefile_path = f"SAB_200m.shp" 
+
 original_fort_13_file = f"fort.13"
 # This will be used for your SLC Simulation
 new_fort_13_file = f"fort_NC76.13"
@@ -61,7 +65,7 @@ internal_source_csv = "internal_sources.csv"
 #end_1 = time.time()
 #print(f"Step 1 (user inputs) time: {end_1 - start_1:.4f} seconds")
 
-#---------------- Step 2: Create polygon and convert to shapefiles.
+#---------------- Step 2: Create polygon from either lon/lat points of shapefile.
 def create_polygon_shp(lon, lat):
     """
     Create a polygon shapefile from latitude and longitude coordinates.
@@ -80,8 +84,19 @@ def create_polygon_shp(lon, lat):
 #    print(f"Shapefile saved.")
     return polygon_geom
 
-# Use function to create polygon from latitude and longitude coordinates
-poly_fort = create_polygon_shp(lon1, lat1)
+if shapefile_path is not None:
+    # Read polygon shapefile
+    gdf = gpd.read_file(shapefile_path)
+
+    # Convert to longitude/latitude to match ADCIRC mesh coordinates
+    gdf = gdf.to_crs(epsg=4326)
+
+    # Combine all polygon features into one geometry
+    poly_fort = gdf.geometry.union_all()
+
+elif lon1 is not None and lat1 is not None:
+    # Use function to create polygon from latitude and longitude coordinates
+    poly_fort = create_polygon_shp(lon1, lat1)
 
 #end_2 = time.time()
 #print(f"Step 2 (polygon) time: {end_2 - end_1:.4f} seconds")
