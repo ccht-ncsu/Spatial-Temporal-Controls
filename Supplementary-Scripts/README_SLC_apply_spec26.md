@@ -1,4 +1,4 @@
-# apply_spec26.py - SWAN Spectral Input Command Generator 
+# SLC_apply_spec26.py - SWAN Spectral Input Command Generator 
 
 **Author:** Nicole Arrigo  \
 **Last Updated:** March 2026
