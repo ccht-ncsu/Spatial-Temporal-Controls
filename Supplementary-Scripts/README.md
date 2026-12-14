@@ -1,6 +1,6 @@
 ## Overview 
 
-- SLC_update13.py - to specify desired spatial domain and internal source spectra locations
+- SLC_update13.py - to specify desired spatial domain and internal source spectra locations (using the SWAN Local Control nodal attribute)
   - Produces updated `fort.13`
 - export_spec26.py - to output wave spectra (useful regardless of using spatial controls, beneficial for outputting spectral files efficiently for any purpose)
   - Produces updated local `fort.26` files
