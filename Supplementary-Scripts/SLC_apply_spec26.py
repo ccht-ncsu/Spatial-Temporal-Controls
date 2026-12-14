@@ -1,4 +1,4 @@
-# apply_spec26.py
+# SLC_apply_spec26.py
 #
 #
 # Author: Nicole Arrigo 7.30.2025
