@@ -59,8 +59,8 @@ This enables flexible SWAN simulations, allowing for the **SWAN Local Control (S
 
 ### Hardcoded Inputs
 - Polygon vertices (longitude/latitude) defining the region of interest
-- CSV file name if one is provided (otherwise None)
 - OR a file path for shapefile representing region of interest
+- CSV file name if one is provided (otherwise None)
 ---
 
 ## Outputs
@@ -87,6 +87,24 @@ This enables flexible SWAN simulations, allowing for the **SWAN Local Control (S
 
 2. **Execute Code:** `python SLC_update13.py`
    
+---
+
+## Designating active SWAN region
+
+Two methods are available to outline the active SWAN area in your mesh:
+1. A list of longitudes and latitudes - useful for a simple rectangular domain.  
+2. A shapefile - useful when restricting domain to a specific depth/contour line. SMS can be used to outline your region of interest and export a shapefile to be used with the SLC_update13.py script. 
+
+- Using SMS to designate active region with contour line:
+    1. Open your mesh in SMS 13.2.10 and decide on your region of interest.
+    2. Right click your mesh -> convert -> "Mesh -> Map"
+    3. Select "Mesh Contours -> Arcs" and enter the desired depth (ex. -200 for the 200 meter contour line). Click "OK". 
+    4. An arc at the desired contour line will become the Area Property.
+    5. Create feature points at the edges of your desired domain (on the feature arc). Delete all feature arcs besides the arc outlining your domain.
+    6. Create feature arcs from this arc to the land (or wherever you want the domain to end) and make a polygon, clicking each point and selecting "feature Objects" -> "Build Polygons".
+    7. Right click the "Area Property" and "Export" as a shapefile.  
+
+
 ---
 
 ## Methodology
